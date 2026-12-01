@@ -34,14 +34,15 @@ networks:
       # runner's name doesn't resolve and one name that doesn't fails the whole
       # allowlist. Checking a runner needs no hosts: a V3 document carries its
       # own collateral, verified offline.
-      # The mail edge (--mail), checked against fount-labs/fount-mail-edge's
-      # releases the same way.
-      - edge.fount.containers.tinfoil.dev
+      # The DEV mail edge (--mail-edge-host), checked against
+      # fount-labs/fount-mail-edge-dev's releases the same way. Tinfoil resolves
+      # it at deploy, so dev-edge must exist first.
+      - dev-edge.fount.containers.tinfoil.dev
       # Dev fount-infra, which renews Cloud mailboxes' entitlements
       # (--mail-entitlements) and answers firm teams' billing (--team-billing).
       - v5yqocwk2b.execute-api.us-east-1.amazonaws.com
 
-# The coordinator's state, on a Tinfoil encrypted disk (coordinator-a-state,
+# The coordinator's state, on a Tinfoil encrypted disk (coordinator-a-state-dev,
 # attached as state). No key-secret: the coordinator unlocks it itself over
 # the volume's control socket (--volume), with a key only it derives: from
 # the Cloud vaults' wrapping key in production, here from the dev seed
@@ -51,7 +52,7 @@ volumes:
 
 containers:
   - name: coordinator
-    image: "ghcr.io/fount-labs/fount-broker/coordinator@sha256:e2541fe78eeb6cd0bc45d596e9453699acb3bec3e679f4bba5b36faa6ad0321e" # fount-broker v0.9.1
+    image: "ghcr.io/fount-labs/fount-broker/coordinator@sha256:85f1e7a4f711730e46ddfb4f5338451fd2b04fbdddb6315fd116e65b86367ecd" # fount-broker v0.9.3
     networks: [coordinator-out]
     keys: [fount-link, job-signing, fount-client]
     attestation: true
@@ -91,6 +92,12 @@ containers:
       # with a dev seed (a Tinfoil secret) whose public half is the edge's
       # COORDINATOR_AUTHORITY_KEY, standing in for the Cloud vault pair.
       - "--mail"
+      # The dev edge on dev.fountbox.com, not the prod edge (fount
+      # docs/features/fount-fleet/dev-edge-plan.md). It trusts the same dev seed.
+      - "--mail-edge-host"
+      - "dev-edge.fount.containers.tinfoil.dev"
+      - "--mail-edge-repo"
+      - "fount-labs/fount-mail-edge-dev"
       - "--mail-generation-authority"
       - "env:FOUNT_MAIL_GENERATION_AUTHORITY"
       - "--volume"
