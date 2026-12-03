@@ -52,7 +52,7 @@ volumes:
 
 containers:
   - name: coordinator
-    image: "ghcr.io/fount-labs/fount-broker/coordinator@sha256:70e4a36e68625f4c842244c3b9cb2a1480bb8a069e5f988b27ffe8dc5301c53d" # fount-broker v0.9.6
+    image: "ghcr.io/fount-labs/fount-broker/coordinator@sha256:66dde0969fa341867cecbd384ff92d4e6a2f3a39dfff40934a2e952f8c9fd190" # fount-broker v0.9.7
     networks: [coordinator-out]
     keys: [fount-link, job-signing, fount-client]
     attestation: true
