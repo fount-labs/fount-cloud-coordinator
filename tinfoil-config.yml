@@ -9,7 +9,7 @@
 # one port. Its wrapping key is the dev one (--wrapping-key dev), made at boot
 # on the state volume. It must say dev: vault is the default and refuses --test-api,
 # and the real coordinators take theirs from the Cloud vaults.
-cvm-version: "0.15.6@sha256:4cd5668429c44a411c7d5386f3ab02da41c058254c45565421328cb19cbaa72d" # https://github.com/tinfoilsh/cvmimage/releases/tag/v0.15.6
+cvm-version: 0.14.19 # https://github.com/tinfoilsh/cvmimage/releases/latest, no `v`
 cpus: 4
 memory: 16384
 
